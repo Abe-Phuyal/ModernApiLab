@@ -1,0 +1,13 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <span>Welcome, @User.Identity?.Name!</span>
+}
+else
+{
+    <a href="/Identity/Account/Register">Register</a>
+    <span> | </span>
+    <a href="/Identity/Account/Login">Login</a>
+}
